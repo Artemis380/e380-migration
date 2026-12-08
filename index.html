@@ -3,178 +3,422 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ERA 133 | Power Rankings &amp; Recruitment</title>
-<meta name="description" content="Explore the latest Era 133 power rankings and apply to join the kingdom.">
+<meta name="theme-color" content="#0b0d09">
+<title>ERA 133 | Kingdom Command</title>
+<meta name="description" content="Era 133 power rankings, kingdom information, and player recruitment.">
 <style>
-:root{--bg:#030507;--panel:#0b1018;--gold:#d8a84e;--gold2:#f4d27d;--white:#f5f7fa;--muted:#8d98a8;--green:#38d996;--red:#ff5c6c;--line:rgba(216,168,78,.2)}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:auto;overflow:hidden}body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);height:100vh;min-height:100%;overflow:hidden}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-#ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 50% 35%,rgba(216,168,78,.12),transparent 35%),radial-gradient(circle at 10% 90%,rgba(216,168,78,.06),transparent 28%),#030507}#stars,#embers{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.35;animation:twinkle 3s infinite alternate}.ember{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--gold2);box-shadow:0 0 12px var(--gold);animation:rise linear infinite}@keyframes twinkle{to{opacity:.08;transform:scale(.5)}}@keyframes rise{from{transform:translateY(110vh) translateX(0);opacity:0}15%{opacity:.7}to{transform:translateY(-10vh) translateX(80px);opacity:0}}
-#app{position:relative;width:100%;height:100vh;min-height:100vh;overflow:hidden;perspective:1200px}
-.scene{position:absolute;inset:0;width:100%;height:100%;min-height:100%;padding:100px 7vw 86px;display:flex;align-items:center;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;pointer-events:none;transform:translateZ(-180px) scale(.82);filter:blur(8px);transition:opacity .65s ease,transform .95s cubic-bezier(.16,.75,.2,1),filter .7s ease,visibility .65s;z-index:1}
-.scene.active{opacity:1;visibility:visible;pointer-events:auto;transform:translateZ(0) scale(1);filter:blur(0);z-index:2}
-.scene.departing{opacity:0;visibility:visible;transform:translateZ(220px) scale(1.18);filter:blur(12px);z-index:3;pointer-events:none}
-.scene-inner{width:min(1180px,100%);margin:auto}
-.scene.space-arrive .scene-inner{animation:spaceArrival .95s cubic-bezier(.2,.8,.2,1) both}
-@keyframes spaceArrival{0%{opacity:.2;transform:scale(.88) translateY(10px);filter:brightness(.55)}45%{opacity:1;filter:brightness(1.25)}100%{opacity:1;transform:scale(1) translateY(0);filter:brightness(1)}}
-#ambient.traveling{background:radial-gradient(circle at 50% 45%,rgba(216,168,78,.25),transparent 24%),radial-gradient(circle at 50% 50%,rgba(90,120,200,.1),transparent 50%),#030507;transition:background .35s ease}
-.topbar{position:fixed;top:0;left:0;right:0;height:68px;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;background:linear-gradient(180deg,rgba(3,5,7,.97),rgba(3,5,7,.72));border-bottom:1px solid rgba(216,168,78,.15);backdrop-filter:blur(12px)}.logo{font-weight:900;letter-spacing:2px;display:flex;align-items:center;gap:12px;white-space:nowrap}.crest{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-size:10px;box-shadow:0 0 25px rgba(216,168,78,.18)}.nav{display:flex;gap:4px;align-items:center}.nav button{border:1px solid transparent;background:transparent;color:#7f8998;padding:9px 10px;border-radius:6px;font-size:10px;letter-spacing:.7px}.nav button.active,.nav button:hover{color:var(--gold2);border-color:var(--line);background:rgba(216,168,78,.06)}.progress{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:101;display:grid;gap:12px}.dot{width:7px;height:7px;border-radius:50%;border:1px solid #677080;background:transparent;padding:0;transition:.3s}.dot.active{background:var(--gold2);border-color:var(--gold2);box-shadow:0 0 14px var(--gold)}.hint{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);z-index:20;color:#687282;font-size:9px;letter-spacing:2px;text-transform:uppercase;pointer-events:none}
-.kicker{color:var(--gold2);font-size:10px;letter-spacing:4px;font-weight:900;text-transform:uppercase;margin-bottom:18px}.hero{text-align:center}.hero h1{font-size:clamp(45px,8.5vw,112px);line-height:.9;letter-spacing:-5px;text-transform:uppercase}.hero h1 span{display:block;color:var(--gold2);text-shadow:0 0 45px rgba(216,168,78,.2)}.hero p{max-width:720px;margin:28px auto;color:var(--muted);font-size:17px;line-height:1.75}.gold{color:var(--gold2)}.buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 22px;border-radius:7px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--white);font-weight:800;transition:.25s}.btn:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 35px rgba(216,168,78,.12)}.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#090909;border-color:var(--gold2)}.discord{border-color:rgba(88,101,242,.45);color:#cdd2ff}
-.title{margin-bottom:30px}.title h2{font-size:clamp(34px,5vw,62px);line-height:1;margin-bottom:14px}.title p{color:var(--muted);max-width:760px;line-height:1.7}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,rgba(13,19,29,.92),rgba(8,12,18,.92));border:1px solid var(--line);border-radius:14px;padding:25px;min-height:190px;transition:.3s}.card:hover{transform:translateY(-5px);border-color:rgba(216,168,78,.5)}.num{color:var(--gold2);font-size:11px;font-weight:900;letter-spacing:2px;margin-bottom:22px}.card h3{font-size:21px;margin-bottom:10px}.card p{color:var(--muted);line-height:1.65;font-size:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:14px;overflow:hidden}.stat{text-align:center;padding:25px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{display:block;font-size:34px;color:var(--gold2);margin-bottom:6px}.stat span{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}.statement{text-align:center;margin-top:18px;padding:25px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle,rgba(216,168,78,.1),transparent 65%)}.statement strong{font-size:30px;color:var(--gold2);display:block;margin-bottom:8px}.statement p{color:var(--muted);line-height:1.7}.power{border:1px solid var(--line);border-radius:15px;overflow:hidden;background:rgba(9,14,21,.92)}.powerhead,.prow{display:grid;grid-template-columns:70px 1fr 210px;align-items:center}.powerhead{padding:14px 20px;color:var(--gold2);font-size:10px;letter-spacing:2px;background:rgba(216,168,78,.06)}.prow{padding:17px 20px;border-top:1px solid rgba(255,255,255,.055);transition:.25s}.prow:hover{background:rgba(216,168,78,.045)}.rank{color:var(--muted);font-weight:900}.player{font-weight:800;overflow-wrap:anywhere}.powerval{text-align:right;color:var(--gold2);font-weight:900}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}.summary div{text-align:center;border:1px solid var(--line);border-radius:12px;padding:18px;background:rgba(10,15,22,.8)}.summary strong{display:block;color:var(--gold2);font-size:25px}.summary span{color:var(--muted);font-size:9px;letter-spacing:1px}.timeline{display:grid;gap:13px}.season{border:1px solid var(--line);border-radius:14px;background:rgba(10,15,22,.9);padding:23px}.seasonhead{display:flex;justify-content:space-between;gap:20px;margin-bottom:17px}.seasonhead h3{font-size:23px}.result{color:var(--gold2);font-size:11px;font-weight:900;letter-spacing:1px}.matches{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.match{padding:12px;border:1px solid rgba(255,255,255,.06);border-radius:8px;color:#dfe4eb;font-size:13px;line-height:1.6}.match small{display:block;color:var(--muted);font-size:9px;margin-bottom:4px;letter-spacing:.5px}.end{text-align:center}.end h2{font-size:clamp(38px,6vw,78px);line-height:.95;margin-bottom:20px}.end p{max-width:650px;margin:0 auto 25px;color:var(--muted);line-height:1.7}
-.formbox{background:rgba(9,14,21,.96);border:1px solid var(--line);border-radius:15px;padding:28px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.full{grid-column:1/-1}label{display:block;font-size:11px;font-weight:800;margin-bottom:7px;color:#d9dee6}input,select,textarea{width:100%;padding:12px;background:#05080d;color:var(--white);border:1px solid rgba(255,255,255,.1);border-radius:7px;outline:0}input:focus,select:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:100px;resize:vertical}.note{font-size:11px;color:var(--muted);line-height:1.6;margin:18px 0}#status{display:none;margin-top:15px;padding:13px;border-radius:7px;font-size:13px;line-height:1.6}.success{display:block!important;color:var(--green);background:rgba(56,217,150,.08);border:1px solid rgba(56,217,150,.3)}.error{display:block!important;color:var(--red);background:rgba(255,92,108,.08);border:1px solid rgba(255,92,108,.3)}
-@media(max-width:1000px){.nav{gap:0}.nav button{padding:8px 6px;font-size:9px}.topbar{padding:0 3vw}}
-@media(max-width:850px){.scene{padding:84px 5vw 90px;align-items:flex-start}.scene-inner{margin:auto}.nav{display:none}.topbar{height:62px}.progress{right:12px;gap:10px}.grid,.stats,.summary{grid-template-columns:1fr}.record{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}.matches{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.powerhead,.prow{grid-template-columns:42px minmax(0,1fr) auto;gap:8px}.powerhead{padding:12px 13px;font-size:9px}.prow{padding:14px 13px}.player{font-size:13px}.powerval{font-size:12px;white-space:nowrap}.formbox{padding:19px}.formgrid input,.formgrid select,.formgrid textarea{font-size:16px;padding:13px}.btn{width:100%;text-align:center}.buttons{gap:9px}.hero h1{font-size:clamp(40px,12vw,82px);letter-spacing:-3px}.hero p{font-size:15px}.title h2{font-size:clamp(32px,9vw,58px)}.hint{display:none}.seasonhead{flex-direction:column;gap:8px}.travel-controls{bottom:12px;left:5vw;right:5vw}.travel-controls button{padding:12px 10px;font-size:10px}}
-.travel-controls{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:110;display:flex;align-items:center;justify-content:center;gap:10px;width:min(460px,90vw);pointer-events:none}.travel-controls button{pointer-events:auto;border:1px solid var(--line);background:rgba(5,8,13,.86);backdrop-filter:blur(10px);color:var(--gold2);border-radius:7px;padding:11px 18px;font-size:10px;font-weight:900;letter-spacing:1.3px;transition:.25s}.travel-controls button:hover{border-color:var(--gold);box-shadow:0 0 24px rgba(216,168,78,.15)}.travel-controls .travel-next{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#090909;border-color:var(--gold2)}.travel-count{color:#8d98a8;font-size:10px;letter-spacing:1px;min-width:45px;text-align:center}@media(max-width:850px){.travel-controls{width:90vw}.travel-controls button{flex:1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.scene.space-arrive .scene-inner{animation:none}}
-
-/* HYBRID MODE: natural scrolling + click-triggered space travel */
-html{scroll-behavior:smooth;scroll-padding-top:78px;overflow-x:hidden;overflow-y:auto}
-body{height:auto;min-height:100vh;overflow-x:hidden;overflow-y:auto}
-#app{position:relative;width:100%;height:auto;min-height:100vh;overflow:visible;perspective:none}
-.scene,.scene.active,.scene.departing{position:relative;inset:auto;width:100%;height:auto;min-height:100vh;padding:108px 7vw 82px;display:flex;align-items:center;overflow:visible;opacity:1;visibility:visible;pointer-events:auto;transform:none;filter:none;transition:none;z-index:1;scroll-margin-top:0}
-.scene-inner{width:min(1180px,100%);margin:auto}
-.scene.space-arrive .scene-inner{animation:spaceArrival 1s cubic-bezier(.2,.8,.2,1) both}
-@keyframes spaceArrival{0%{opacity:.28;transform:scale(.965) translateY(18px);filter:brightness(.6)}45%{opacity:1;filter:brightness(1.2)}100%{opacity:1;transform:scale(1) translateY(0);filter:brightness(1)}}
-#space-jump{position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;visibility:hidden;background:radial-gradient(ellipse at center,rgba(216,168,78,.12),rgba(3,5,7,.96) 65%);transition:opacity .22s ease,visibility .22s;overflow:hidden}
-#space-jump::before{content:"";position:absolute;inset:-30%;background:repeating-linear-gradient(100deg,transparent 0 7%,rgba(244,210,125,.0) 7.1% 7.25%,transparent 7.4% 13%);transform:scale(.2);opacity:0}
-#space-jump.traveling{opacity:1;visibility:visible}
-#space-jump.traveling::before{animation:warp 1s ease-in-out both}
-@keyframes warp{0%{transform:scale(.15);opacity:0}25%{opacity:.7}100%{transform:scale(1.8);opacity:0}}
-.topbar{position:fixed;z-index:100}
-.nav button.active{color:var(--gold2);border-color:var(--line);background:rgba(216,168,78,.08)}
-.progress{position:fixed;z-index:101}
-.travel-controls{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:14px;padding:8px 12px;border:1px solid rgba(216,168,78,.2);border-radius:999px;background:rgba(3,5,7,.82);backdrop-filter:blur(12px);color:#8d98a8;font-size:10px;letter-spacing:1px;white-space:nowrap}
-.travel-controls button{border:0;background:transparent;color:var(--gold2);font-size:10px;letter-spacing:1px;padding:5px;cursor:pointer}
-.travel-controls button:disabled{opacity:.25;cursor:default}
-@media(max-width:850px){
-  html{scroll-behavior:smooth;overflow-x:hidden;overflow-y:auto}
-  body{height:auto;overflow-x:hidden;overflow-y:auto}
-  #app{height:auto;overflow:visible}
-  .scene,.scene.active,.scene.departing{position:relative;inset:auto;min-height:100svh;height:auto;padding:92px 5vw 72px;display:flex;overflow:visible;opacity:1;visibility:visible;transform:none;filter:none;pointer-events:auto}
-  .nav{display:none}
-  .grid,.record{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr 1fr}
-  .stat:nth-child(2){border-right:0}
-  .matches{grid-template-columns:1fr}
-  .formgrid{grid-template-columns:1fr}
-  .full{grid-column:auto}
-  .powerhead,.prow{grid-template-columns:42px minmax(0,1fr) auto}
-  .powerval{font-size:12px;white-space:nowrap}
-  .summary{grid-template-columns:1fr}
-  .hint{display:none}
-  .travel-controls{bottom:8px;gap:8px;padding:7px 10px}
+:root {
+  color-scheme: dark;
+  --page: #0b0d09;
+  --surface: #11150f;
+  --surface-raised: #171c15;
+  --surface-soft: #1c2219;
+  --line: #30392b;
+  --line-strong: #48533d;
+  --gold: #d3aa55;
+  --gold-bright: #ebc975;
+  --text: #eeeede;
+  --muted: #a3a898;
+  --green: #a8bb79;
+  --danger: #e87676;
+  --radius: 4px;
 }
-@media(max-width:500px){.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line)}.stat:last-child{border-bottom:0}.hero h1{letter-spacing:-3px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene.space-arrive .scene-inner{animation:none}#space-jump{display:none}}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--page);
+  color: var(--text);
+  font: 15px/1.55 Arial, Helvetica, sans-serif;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 70px;
+  padding: 0 max(28px, calc((100vw - 1320px) / 2));
+  border-bottom: 1px solid var(--line);
+  background: rgba(11, 13, 9, .96);
+}
+.brand { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; }
+.brand-mark {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 700;
+}
+.brand-name { font-size: 14px; font-weight: 800; letter-spacing: 1.6px; }
+.brand-status {
+  padding: 3px 7px;
+  border: 1px solid #3c4930;
+  background: #182016;
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.main-nav { display: flex; align-items: center; gap: 24px; }
+.main-nav a { color: var(--muted); font-size: 12px; transition: color .18s ease; }
+.main-nav a:hover, .main-nav a:focus-visible { color: var(--gold-bright); }
+.header-actions { display: flex; align-items: center; gap: 9px; }
+.button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .25px;
+  transition: border-color .18s ease, background .18s ease, color .18s ease;
+}
+.button:hover { border-color: var(--gold); color: var(--gold-bright); }
+.button-primary {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #17150e;
+}
+.button-primary:hover { background: var(--gold-bright); color: #111; }
+main { width: min(1320px, calc(100% - 56px)); margin: 0 auto; }
+.command-intro {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) auto;
+  gap: 30px;
+  align-items: center;
+  margin: 34px 0 20px;
+  padding: 27px 30px;
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--gold);
+  background: var(--surface);
+}
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+.command-intro h1 { margin: 0; font-size: clamp(25px, 3.3vw, 38px); line-height: 1.1; letter-spacing: .2px; }
+.command-intro p { max-width: 560px; margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(112px, 1fr)); gap: 9px; }
+.metric {
+  min-width: 112px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+}
+.metric-label { display: block; color: var(--muted); font-size: 9px; letter-spacing: 1px; text-transform: uppercase; }
+.metric-value { display: block; margin-top: 2px; color: var(--text); font-size: 19px; font-weight: 800; line-height: 1.3; }
+.metric:nth-child(2) .metric-value { color: var(--gold-bright); }
+.dashboard { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr); gap: 16px; align-items: stretch; }
+.panel { border: 1px solid var(--line); background: var(--surface); }
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.panel-heading h2 { margin: 0; font-size: 16px; letter-spacing: .1px; }
+.panel-kicker { color: var(--muted); font-size: 9px; letter-spacing: 1px; text-transform: uppercase; }
+.open-label { color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: .8px; }
+.recruitment-body { padding: 19px; }
+.recruitment-body h3 { max-width: 420px; margin: 0 0 8px; font-size: 22px; line-height: 1.22; }
+.recruitment-body > p { margin: 0; color: var(--muted); font-size: 12px; }
+.priorities { display: grid; gap: 8px; margin: 18px 0 20px; }
+.priority {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  background: var(--surface-raised);
+}
+.priority-number { color: var(--gold); font-size: 10px; font-weight: 800; }
+.priority strong { display: block; font-size: 12px; }
+.priority p { margin: 2px 0 0; color: var(--muted); font-size: 11px; line-height: 1.4; }
+.recruitment-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.rankings { overflow: hidden; }
+.ranking-caption { color: var(--muted); font-size: 9px; text-align: right; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+thead { background: var(--surface-raised); color: var(--gold); }
+th { padding: 10px 14px; font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+td { padding: 9px 14px; border-top: 1px solid #252d22; font-size: 12px; }
+tbody tr { transition: background .15s ease; }
+tbody tr:hover { background: #192017; }
+td.rank { width: 48px; color: var(--muted); font-weight: 700; }
+td.player { font-weight: 700; overflow-wrap: anywhere; }
+td.power { width: 142px; color: var(--gold-bright); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+tbody tr:first-child td.rank { color: var(--gold-bright); }
+.apply-section { margin: 22px 0 40px; scroll-margin-top: 90px; }
+.apply-intro { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 13px; }
+.apply-intro h2 { margin: 0; font-size: 22px; }
+.apply-intro p { margin: 0; color: var(--muted); font-size: 12px; }
+.form-panel { padding: 20px; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.field-full { grid-column: 1 / -1; }
+label { display: block; margin: 0 0 5px; color: #d5d8ca; font-size: 10px; font-weight: 700; }
+input, select, textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  outline: none;
+  background: #0c100b;
+  color: var(--text);
+  font-size: 13px;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+textarea { min-height: 78px; resize: vertical; }
+.form-note { margin: 13px 0; color: var(--muted); font-size: 10px; }
+.submit-button { width: 100%; }
+#status { display: none; margin-top: 12px; padding: 11px 13px; border-radius: var(--radius); font-size: 12px; }
+#status.success { display: block; border: 1px solid #49643c; background: #172117; color: #b5d093; }
+#status.error { display: block; border: 1px solid #6b3939; background: #261515; color: #f29a9a; }
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 0 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+}
+.site-footer a { color: var(--gold); }
+:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+@media (max-width: 960px) {
+  .site-header { gap: 16px; padding-right: 20px; padding-left: 20px; }
+  .main-nav { gap: 14px; }
+  .header-actions .button:first-child { display: none; }
+  main { width: min(100% - 40px, 760px); }
+  .command-intro { grid-template-columns: 1fr; gap: 18px; }
+  .metrics { max-width: 520px; }
+  .dashboard { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  html { scroll-padding-top: 112px; }
+  .site-header { position: sticky; display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 10px 16px; }
+  .brand { gap: 8px; }
+  .brand-status { font-size: 8px; }
+  .main-nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 8px; padding: 7px 0 2px; border-top: 1px solid var(--line); }
+  .main-nav a { font-size: 11px; }
+  .header-actions { grid-column: 2; grid-row: 1; }
+  .header-actions .button { min-height: 34px; padding: 6px 9px; font-size: 10px; }
+  main { width: calc(100% - 28px); }
+  .command-intro { margin-top: 17px; padding: 20px 16px; }
+  .command-intro p { font-size: 12px; }
+  .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .metric { min-width: 0; padding: 9px 7px; }
+  .metric-label { font-size: 8px; letter-spacing: .5px; }
+  .metric-value { font-size: 15px; }
+  .panel-heading { padding: 13px 13px; }
+  .recruitment-body { padding: 15px 13px; }
+  .recruitment-body h3 { font-size: 20px; }
+  .ranking-caption { max-width: 100px; font-size: 8px; }
+  th { padding: 9px 8px; font-size: 8px; }
+  td { padding: 9px 8px; font-size: 11px; }
+  td.rank { width: 34px; }
+  td.power { width: 112px; font-size: 10px; }
+  .apply-section { margin-top: 18px; }
+  .apply-intro { display: block; }
+  .apply-intro p { margin-top: 4px; }
+  .form-panel { padding: 14px; }
+  .form-grid { grid-template-columns: 1fr; gap: 11px; }
+  .field-full { grid-column: auto; }
+  input, select, textarea { font-size: 16px; }
+  .site-footer { align-items: flex-start; flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
 </style>
 </head>
 <body>
-<div id="ambient"></div><div id="stars"></div><div id="embers"></div><div id="space-jump" aria-hidden="true"></div>
-<header class="topbar"><a class="logo" href="#home" onclick="go(0);return false"><span class="crest">133</span>ERA 133</a><nav class="nav" aria-label="Main navigation"><button data-index="0" onclick="go(0)">HOME</button><button data-index="1" onclick="go(1)">TOP 10</button><button data-index="2" onclick="go(2)">RECRUIT</button><button data-index="3" onclick="go(3)">APPLY</button></nav></header>
-<div class="progress" id="progress" aria-label="Section navigation"></div><div class="hint">Scroll to explore • Select a section to travel</div>
-<main id="app">
-<section class="scene" id="home"><div class="scene-inner hero"><div class="kicker">ERA 133 • POWER RANKINGS • RECRUITMENT OPEN</div><h1>ERA <span>133</span></h1><p>A competitive kingdom built around <span class="gold">activity</span>, <span class="gold">teamwork</span> and <span class="gold">ambition</span>.<br><strong class="gold">Recruitment is OPEN now.</strong></p><div class="buttons"><button class="btn primary" onclick="go(3)">APPLY TO ERA 133</button><button class="btn" onclick="go(1)">VIEW TOP 10</button><a class="btn discord" href="https://discord.gg/S2898Ba3X" target="_blank" rel="noopener">JOIN DISCORD</a></div></div></section>
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Era 133 home">
+    <span class="brand-mark">133</span>
+    <span class="brand-name">ERA 133</span>
+    <span class="brand-status">Recruitment open</span>
+  </a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#top">Command</a>
+    <a href="#rankings">Top 10</a>
+    <a href="#recruitment">Recruitment</a>
+    <a href="#apply">Apply</a>
+  </nav>
+  <div class="header-actions">
+    <a class="button" href="https://discord.gg/S2898Ba3X" target="_blank" rel="noopener">Join Discord</a>
+    <a class="button button-primary" href="#apply">Apply to Era 133</a>
+  </div>
+</header>
 
-<section class="scene"><div class="scene-inner"><div class="title"><div class="kicker">ERA 133 • POWER RANKINGS</div><h2>Top 10 Players.</h2><p>Current kingdom rankings by player power.</p></div><div class="power"><div class="powerhead"><span>RANK</span><span>PLAYER</span><span>POWER</span></div><div class="prow"><span class="rank">01</span><span class="player">モRムC³⁸⁰</span><span class="powerval">368,777,399</span></div><div class="prow"><span class="rank">02</span><span class="player">RҽԃD€ʋιʅ</span><span class="powerval">266,310,650</span></div><div class="prow"><span class="rank">03</span><span class="player">Sassifrass</span><span class="powerval">259,496,005</span></div><div class="prow"><span class="rank">04</span><span class="player">★ⓂⒶⓁ⑧★々</span><span class="powerval">230,682,244</span></div><div class="prow"><span class="rank">05</span><span class="player">DuceX</span><span class="powerval">228,480,046</span></div><div class="prow"><span class="rank">06</span><span class="player">Samalops</span><span class="powerval">203,007,471</span></div><div class="prow"><span class="rank">07</span><span class="player">Wulfgarr2</span><span class="powerval">193,087,549</span></div><div class="prow"><span class="rank">08</span><span class="player">殺戮之主</span><span class="powerval">190,023,742</span></div><div class="prow"><span class="rank">09</span><span class="player">ᴀʀᴛᴇᴍɪs</span><span class="powerval">162,344,070</span></div><div class="prow"><span class="rank">10</span><span class="player">ᴱᴿᴬメLunlaa</span><span class="powerval">161,215,529</span></div></div><div class="summary"><div><strong>10</strong><span>RANKED PLAYERS</span></div><div><strong>2.26B</strong><span>COMBINED POWER</span></div><div><strong>368.8M</strong><span>TOP PLAYER POWER</span></div></div></div></section>
+<main id="top">
+  <section class="command-intro" aria-labelledby="command-title">
+    <div>
+      <p class="eyebrow">Kingdom status / Era 133</p>
+      <h1 id="command-title">Kingdom Command</h1>
+      <p>Current power rankings, recruitment information, and a place to apply.</p>
+    </div>
+    <div class="metrics" aria-label="Kingdom summary">
+      <div class="metric"><span class="metric-label">Ranked players</span><strong class="metric-value">10</strong></div>
+      <div class="metric"><span class="metric-label">Top 10 power</span><strong class="metric-value">2.26B</strong></div>
+      <div class="metric"><span class="metric-label">Recruitment</span><strong class="metric-value">Open</strong></div>
+    </div>
+  </section>
 
+  <section class="dashboard" aria-label="Era 133 overview">
+    <section class="panel" id="recruitment" aria-labelledby="recruitment-title">
+      <div class="panel-heading">
+        <h2 id="recruitment-title">Who Era 133 wants</h2>
+        <span class="open-label">● Accepting applications</span>
+      </div>
+      <div class="recruitment-body">
+        <p class="eyebrow">Recruitment / open</p>
+        <h3>Bring your activity, experience, and team spirit.</h3>
+        <p>Power matters. Showing up, communicating, and contributing to kingdom goals matters too.</p>
+        <div class="priorities">
+          <article class="priority">
+            <span class="priority-number">01</span>
+            <div><strong>Active players</strong><p>Consistent participation and communication.</p></div>
+          </article>
+          <article class="priority">
+            <span class="priority-number">02</span>
+            <div><strong>Event ready</strong><p>Show up for major events and coordinated play.</p></div>
+          </article>
+          <article class="priority">
+            <span class="priority-number">03</span>
+            <div><strong>Team minded</strong><p>Help build one roster and a strong kingdom.</p></div>
+          </article>
+        </div>
+        <div class="recruitment-actions">
+          <a class="button button-primary" href="#apply">Apply to Era 133</a>
+          <a class="button" href="https://discord.gg/S2898Ba3X" target="_blank" rel="noopener">Join Discord</a>
+        </div>
+      </div>
+    </section>
 
-<section class="scene"><div class="scene-inner"><div class="title"><div class="kicker">WHO WE WANT</div><h2>Era 133 Is Recruiting.</h2><p>Power matters. Activity, attitude, communication and commitment matter just as much.</p></div><div class="grid"><div class="card"><div class="num">01</div><h3>Active Players</h3><p>Players who participate consistently, communicate and contribute to kingdom objectives.</p></div><div class="card"><div class="num">02</div><h3>Event Players</h3><p>Players willing to show up for major kingdom events and follow coordinated strategies.</p></div><div class="card"><div class="num">03</div><h3>Team Players</h3><p>Strong individuals are welcome. We are building one roster for Era 133.</p></div></div><div class="statement"><strong>RECRUITMENT IS OPEN</strong><p>Submit your application now. Recruitment officers will review your account and contact you through Discord.</p><br><button class="btn primary" onclick="go(3)">APPLY NOW</button></div></div></section>
-<section class="scene"><div class="scene-inner"><div class="title"><div class="kicker">ERA 133 RECRUITMENT</div><h2>Apply To Era 133.</h2><p>Share your account details for recruitment review.</p></div><div class="formbox"><form id="applicationForm"><div class="formgrid"><div><label>In-Game Name *</label><input name="playerName" required placeholder="Your in-game name"></div><div><label>Discord Username *</label><input name="discord" required placeholder="username"></div><div><label>Current Server *</label><input name="currentServer" required placeholder="Example: 385"></div><div><label>Current Power *</label><input type="number" name="power" required min="0" placeholder="Example: 75000000"></div><div><label>Citadel Level</label><input type="number" name="citadel" min="0" placeholder="Example: 36"></div><div><label>Merits</label><input type="number" name="merits" min="0" placeholder="Example: 2300000"></div><div><label>Main Troop Type</label><select name="mainTroop"><option value="">Select</option><option>Infantry</option><option>Pike</option><option>Archer</option><option>Cavalry</option><option>Sword</option><option>Mixed</option></select></div><div><label>Highest Troop Tier</label><select name="troopTier"><option value="">Select</option><option>T6</option><option>T7</option><option>T8</option><option>T9</option></select></div><div><label>VIP Level</label><input type="number" name="vip" min="0" placeholder="Example: 17"></div><div><label>Migration Availability</label><select name="migration"><option value="">Select</option><option>Ready to migrate</option><option>Preparing</option><option>Need information</option></select></div><div class="full"><label>Previous Server / History</label><input name="previousServer" placeholder="Previous kingdoms or migration history"></div><div class="full"><label>Event Experience</label><textarea name="events" placeholder="Tell us about your kingdom event experience..."></textarea></div><div class="full"><label>Tell Us About Yourself</label><textarea name="aboutPlayer" placeholder="Why do you want to join Era 133?"></textarea></div></div><div class="note">By submitting, you confirm the information is accurate. Recruitment officers may contact you through Discord. <span class="gold">Era 133 recruitment is OPEN.</span></div><button class="btn primary" style="width:100%" id="submitButton" type="submit">SUBMIT APPLICATION</button><div id="status" role="status" aria-live="polite"></div></form></div></div></section>
-<section class="scene"><div class="scene-inner end"><div class="kicker">THE NEXT CHAPTER</div><h2>WELCOME TO ERA 133.<br><span class="gold">THE BANNER RISES.</span></h2><p>Recruitment is open for active, team-minded players ready to join Era 133.</p><div class="buttons"><button class="btn primary" onclick="go(3)">APPLY NOW</button><a class="btn discord" href="https://discord.gg/S2898Ba3X" target="_blank" rel="noopener">JOIN DISCORD</a></div><br><div class="kicker">ERA 133 • RECRUITMENT OPEN</div></div></section>
+    <section class="panel rankings" id="rankings" aria-labelledby="rankings-title">
+      <div class="panel-heading">
+        <div>
+          <p class="panel-kicker">Power / current roster</p>
+          <h2 id="rankings-title">Top 10 players</h2>
+        </div>
+        <span class="ranking-caption">2,263,424,705 total power</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col" style="text-align:right">Power</th></tr></thead>
+          <tbody>
+            <tr><td class="rank">01</td><td class="player">モRムC³⁸⁰</td><td class="power">368,777,399</td></tr>
+            <tr><td class="rank">02</td><td class="player">RҽԃD€ʋιʅ</td><td class="power">266,310,650</td></tr>
+            <tr><td class="rank">03</td><td class="player">Sassifrass</td><td class="power">259,496,005</td></tr>
+            <tr><td class="rank">04</td><td class="player">★ⓂⒶⓁ⑧★々</td><td class="power">230,682,244</td></tr>
+            <tr><td class="rank">05</td><td class="player">DuceX</td><td class="power">228,480,046</td></tr>
+            <tr><td class="rank">06</td><td class="player">Samalops</td><td class="power">203,007,471</td></tr>
+            <tr><td class="rank">07</td><td class="player">Wulfgarr2</td><td class="power">193,087,549</td></tr>
+            <tr><td class="rank">08</td><td class="player">殺戮之主</td><td class="power">190,023,742</td></tr>
+            <tr><td class="rank">09</td><td class="player">ᴀʀᴛᴇᴍɪs</td><td class="power">162,344,070</td></tr>
+            <tr><td class="rank">10</td><td class="player">ᴱᴿᴬメLunlaa</td><td class="power">161,215,529</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </section>
 
+  <section class="apply-section" id="apply" aria-labelledby="apply-title">
+    <div class="apply-intro">
+      <div><p class="eyebrow">Recruitment / application</p><h2 id="apply-title">Apply to Era 133</h2></div>
+      <p>Share your account details for recruitment review.</p>
+    </div>
+    <div class="panel form-panel">
+      <form id="applicationForm">
+        <div class="form-grid">
+          <div><label for="playerName">In-game name *</label><input id="playerName" name="playerName" required placeholder="Your in-game name"></div>
+          <div><label for="discord">Discord username *</label><input id="discord" name="discord" required placeholder="username"></div>
+          <div><label for="currentServer">Current server *</label><input id="currentServer" name="currentServer" required placeholder="Example: Era 135"></div>
+          <div><label for="power">Current power *</label><input id="power" type="number" name="power" required min="0" placeholder="Example: 75000000"></div>
+          <div><label for="citadel">Citadel level</label><input id="citadel" type="number" name="citadel" min="0" placeholder="Example: 36"></div>
+          <div><label for="merits">Merits</label><input id="merits" type="number" name="merits" min="0" placeholder="Example: 2300000"></div>
+          <div><label for="mainTroop">Main troop type</label><select id="mainTroop" name="mainTroop"><option value="">Select</option><option>Infantry</option><option>Pike</option><option>Archer</option><option>Cavalry</option><option>Sword</option><option>Mixed</option></select></div>
+          <div><label for="troopTier">Highest troop tier</label><select id="troopTier" name="troopTier"><option value="">Select</option><option>T6</option><option>T7</option><option>T8</option><option>T9</option></select></div>
+          <div><label for="vip">VIP level</label><input id="vip" type="number" name="vip" min="0" placeholder="Example: 17"></div>
+          <div><label for="migration">Migration availability</label><select id="migration" name="migration"><option value="">Select</option><option>Ready to migrate</option><option>Preparing</option><option>Need information</option></select></div>
+          <div class="field-full"><label for="previousServer">Previous server / history</label><input id="previousServer" name="previousServer" placeholder="Previous kingdoms or migration history"></div>
+          <div class="field-full"><label for="events">Event experience</label><textarea id="events" name="events" placeholder="Tell us about your kingdom event experience..."></textarea></div>
+          <div class="field-full"><label for="aboutPlayer">Tell us about yourself</label><textarea id="aboutPlayer" name="aboutPlayer" placeholder="Why do you want to join Era 133?"></textarea></div>
+        </div>
+        <p class="form-note">By submitting, you confirm the information is accurate. Recruitment officers may contact you through Discord.</p>
+        <button class="button button-primary submit-button" id="submitButton" type="submit">Submit application</button>
+        <div id="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>ERA 133 · KINGDOM COMMAND</span>
+    <a href="https://discord.gg/S2898Ba3X" target="_blank" rel="noopener">Join the Era 133 Discord</a>
+  </footer>
 </main>
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbwZIPDm_fHZphkWuovSTkaivnNEwmg8MrzDR6ornKRIdTSbVC1mWTbK0WXDywKkgg6p/exec";
-const scenes = [...document.querySelectorAll(".scene")];
-const progress = document.getElementById("progress");
-const navButtons = [...document.querySelectorAll(".nav button")];
-const ambient = document.getElementById("ambient");
-const spaceJump = document.getElementById("space-jump");
-let current = 0;
-let travelBusy = false;
-let travelTimer;
+const form = document.getElementById("applicationForm");
+const button = document.getElementById("submitButton");
+const status = document.getElementById("status");
 
-// Clickable section markers
-scenes.forEach((scene, i) => {
-  const dot = document.createElement("button");
-  dot.className = "dot" + (i === 0 ? " active" : "");
-  dot.setAttribute("aria-label", `Travel to section ${i + 1}`);
-  dot.title = `Travel to section ${i + 1}`;
-  dot.onclick = () => go(i);
-  progress.appendChild(dot);
-});
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  button.disabled = true;
+  button.textContent = "Submitting...";
+  status.className = "";
+  status.style.display = "none";
+  const data = Object.fromEntries(new FormData(form).entries());
+  data.timestamp = new Date().toISOString();
 
-// Compact previous/next controls. Natural scrolling remains enabled.
-const travelControls = document.createElement("div");
-travelControls.className = "travel-controls";
-travelControls.innerHTML = '<button type="button" class="travel-prev">← PREVIOUS</button><span class="travel-count">01 / 05</span><button type="button" class="travel-next">CONTINUE →</button>';
-document.body.appendChild(travelControls);
-travelControls.querySelector(".travel-prev").addEventListener("click", () => go(current - 1));
-travelControls.querySelector(".travel-next").addEventListener("click", () => go(current + 1));
-
-function updateNavigation(index) {
-  current = index;
-  [...progress.children].forEach((dot, i) => dot.classList.toggle("active", i === index));
-  navButtons.forEach(button => button.classList.toggle("active", Number(button.dataset.index) === index));
-  travelControls.querySelector(".travel-count").textContent = `${String(index + 1).padStart(2,"0")} / ${String(scenes.length).padStart(2,"0")}`;
-  travelControls.querySelector(".travel-prev").disabled = index === 0;
-  const next = travelControls.querySelector(".travel-next");
-  next.textContent = index === scenes.length - 1 ? "BACK TO HOME ↺" : "CONTINUE →";
-}
-
-function go(index) {
-  index = Math.max(0, Math.min(scenes.length - 1, index));
-  if (index === current || travelBusy) return;
-  travelBusy = true;
-  clearTimeout(travelTimer);
-  spaceJump.classList.add("traveling");
-  ambient.classList.add("traveling");
-
-  // Start a short warp effect, then smoothly move to the requested section.
-  travelTimer = window.setTimeout(() => {
-    scenes[index].scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "start"
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(data)
     });
-    updateNavigation(index);
-    scenes[index].classList.remove("space-arrive");
-    void scenes[index].offsetWidth;
-    scenes[index].classList.add("space-arrive");
+    let result = null;
+    try { result = await response.json(); } catch (ignore) {}
+    if (!response.ok || result?.success === false) throw new Error("Submission failed");
 
-    travelTimer = window.setTimeout(() => {
-      spaceJump.classList.remove("traveling");
-      ambient.classList.remove("traveling");
-      scenes[index].classList.remove("space-arrive");
-      travelBusy = false;
-    }, 850);
-  }, 180);
-}
-
-// Ordinary wheel/touch scrolling is natural; this observer updates the active section.
-const sectionObserver = new IntersectionObserver(entries => {
-  const visible = entries.filter(entry => entry.isIntersecting)
-    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-  if (visible.length && !travelBusy) {
-    const index = scenes.indexOf(visible[0].target);
-    if (index >= 0) updateNavigation(index);
+    status.className = "success";
+    status.innerHTML = "<strong>APPLICATION RECEIVED</strong><br><br>Your Era 133 recruitment application has been submitted successfully. Our recruitment team will review your information.";
+    form.reset();
+  } catch (error) {
+    status.className = "error";
+    status.innerHTML = "<strong>SUBMISSION ERROR</strong><br><br>We could not submit your application right now. Please check your connection and try again.";
   }
-}, { threshold: [0.2, 0.4, 0.6], rootMargin: "-70px 0px -15% 0px" });
-scenes.forEach(scene => sectionObserver.observe(scene));
-
-// Keyboard navigation is optional; normal scrolling is not intercepted.
-window.addEventListener("keydown", event => {
-  if (event.altKey || event.ctrlKey || event.metaKey) return;
-  if (event.target.matches("input, textarea, select, button")) return;
-  if (event.key === "ArrowRight") { event.preventDefault(); go(current + 1); }
-  if (event.key === "ArrowLeft") { event.preventDefault(); go(current - 1); }
+  button.disabled = false;
+  button.textContent = "Submit application";
 });
-updateNavigation(0);
-
-
-
-const form=document.getElementById("applicationForm"),button=document.getElementById("submitButton"),status=document.getElementById("status");
-form.addEventListener("submit",async event=>{event.preventDefault();button.disabled=true;button.textContent="SUBMITTING...";status.className="";status.style.display="none";const data=Object.fromEntries(new FormData(form).entries());data.timestamp=new Date().toISOString();try{const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});let result=null;try{result=await response.json();}catch(ignore){}if(!response.ok||result?.success===false)throw new Error("Submission failed");status.className="success";status.innerHTML="<strong>APPLICATION RECEIVED</strong><br><br>Your Era 133 recruitment application has been submitted successfully. Our recruitment team will review your information.";form.reset();}catch(error){status.className="error";status.innerHTML="<strong>SUBMISSION ERROR</strong><br><br>We could not submit your application right now. Please check your connection and try again.";}button.disabled=false;button.textContent="SUBMIT APPLICATION";});
 </script>
 </body>
 </html>
-
