@@ -241,6 +241,13 @@ textarea { min-height: 64px; resize: vertical; }
 #status { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 2px; font-size: 12px; }
 #status.success { display: block; border: 1px solid #486c48; background: #172317; color: #b9d5b4; }
 #status.error { display: block; border: 1px solid #713e38; background: #2a1714; color: #f0a59b; }
+.submission-state { padding: 28px 10px 34px; text-align: center; }
+.submission-state[hidden] { display: none; }
+.submission-mark { display: grid; width: 52px; height: 52px; margin: 0 auto 16px; place-items: center; border: 1px solid #486c48; border-radius: 50%; background: #172317; color: #b9d5b4; font-size: 26px; }
+.submission-state h3 { margin: 0; color: var(--text); font: 400 24px/1.3 "Iceberg", sans-serif; }
+.submission-state p { max-width: 430px; margin: 9px auto 20px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.submission-state p.section-label { max-width: none; margin: 0 0 7px; font: 10px/1.5 "Spline Sans Mono", monospace; letter-spacing: .5px; }
+.submission-state .button { min-height: 40px; }
 .site-footer {
   display: flex;
   align-items: center;
@@ -407,6 +414,13 @@ textarea { min-height: 64px; resize: vertical; }
           <button class="button button-primary submit-button" id="submitButton" type="submit">Submit application</button>
           <div id="status" role="status" aria-live="polite"></div>
         </form>
+        <section class="submission-state" id="successState" aria-labelledby="successTitle" tabindex="-1" hidden>
+          <div class="submission-mark" aria-hidden="true">✓</div>
+          <p class="section-label">TRANSMISSION RECEIVED</p>
+          <h3 id="successTitle">Application received</h3>
+          <p role="status" aria-live="polite">Your Era 133 application has been submitted. Our recruitment team will review it and contact you through Discord.</p>
+          <button class="button button-primary" type="button" onclick="showPanel('recruitment')">Back to recruitment</button>
+        </section>
       </section>
     </section>
 
@@ -446,6 +460,7 @@ const workspace = document.getElementById("workspace");
 const form = document.getElementById("applicationForm");
 const submitButton = document.getElementById("submitButton");
 const statusBox = document.getElementById("status");
+const successState = document.getElementById("successState");
 
 function showPanel(name) {
   if (!["recruitment", "top10", "apply"].includes(name)) return;
@@ -484,9 +499,10 @@ form.addEventListener("submit", async event => {
     try { result = await response.json(); } catch (ignore) {}
     if (!response.ok || result?.success === false) throw new Error("Submission failed");
 
-    statusBox.className = "success";
-    statusBox.innerHTML = "<strong>APPLICATION RECEIVED</strong><br><br>Your Era 133 recruitment application has been submitted successfully. Our recruitment team will review your information.";
     form.reset();
+    form.hidden = true;
+    successState.hidden = false;
+    successState.focus();
   } catch (error) {
     statusBox.className = "error";
     statusBox.innerHTML = "<strong>SUBMISSION ERROR</strong><br><br>We could not submit your application right now. Please check your connection and try again.";
