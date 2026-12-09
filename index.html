@@ -323,162 +323,194 @@ textarea { min-height: 64px; resize: vertical; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
+:root {
+  --page: #0b0c0f;
+  --surface: #14161a;
+  --surface-high: #1a1d21;
+  --outline: #292d32;
+  --outline-strong: #41464d;
+  --gold: #e6ad42;
+  --gold-soft: #241c0a;
+  --text: #f2f1ed;
+  --muted: #a0a2a6;
+  --radius: 8px;
+}
+html { scroll-padding-top: 20px; }
+body { background: var(--page); font-size: 15px; }
+.site-header { display: none; }
+main { width: min(984px, calc(100% - 40px)); padding: 52px 0 24px; }
+.hero {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 28px;
+  margin-bottom: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.hero-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.eyebrow { margin: 0; color: var(--muted); font-size: 12px; letter-spacing: 0; text-transform: none; }
+.status-badge { padding: 4px 9px; border-color: #40331a; border-radius: 999px; background: var(--gold-soft); color: var(--gold); font-size: 10px; }
+.hero h1 { font-size: clamp(38px, 5vw, 50px); line-height: 1.08; }
+.hero-copy > p:last-child { max-width: 580px; margin-top: 10px; font-size: 16px; }
+.hero-cta { min-width: 82px; min-height: 40px; margin-bottom: 2px; border-radius: 6px; }
+.content-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.recruitment-panel, .roster-panel, .apply-view { min-width: 0; border: 1px solid var(--outline); border-radius: var(--radius); background: var(--surface); }
+.card-header, .roster-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 20px 8px; border: 0; }
+.card-heading, .roster-header h2 { margin: 0; color: var(--text); font: 400 19px/1.35 "Iceberg", sans-serif; }
+.criteria-list { display: grid; gap: 3px; margin: 0; padding: 0 20px 18px; list-style: none; }
+.criteria { display: grid; grid-template-columns: 9px minmax(0, 1fr); gap: 10px; padding: 8px 0; }
+.criteria-bullet { margin-top: 1px; color: var(--gold); font-size: 13px; line-height: 1.5; }
+.criteria strong { display: block; color: var(--text); font-size: 13px; font-weight: 600; }
+.criteria p { margin: 2px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.admin-link { color: var(--text); font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; }
+.roster-header { padding-bottom: 12px; }
+.roster-header > div p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.total-power { color: var(--gold); font-size: 10px; }
+.table-wrap { padding: 0 20px 16px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+thead.sr-only { display: table-header-group; }
+thead.sr-only th { padding: 0; border: 0; }
+td { padding: 7px 0; border-top: 1px solid var(--outline); font-size: 12px; }
+td.rank { width: 28px; color: var(--gold); font-size: 11px; }
+td.player { padding-left: 8px; font-weight: 500; }
+td.power { width: 92px; font-size: 11px; }
+tbody tr:first-child { background: transparent; }
+tbody tr:first-child td.rank, tbody tr:first-child td.power { color: var(--gold); }
+.apply-view { display: block; margin-top: 20px; padding: 0; }
+.form-header { margin: 0; padding: 20px 22px 8px; }
+.form-header h2 { margin: 0; color: var(--text); font: 400 21px/1.35 "Iceberg", sans-serif; }
+.form-header p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.apply-view form { padding: 8px 22px 22px; }
+.form-grid { gap: 12px 16px; }
+label { font-size: 12px; }
+input, select, textarea { border-radius: 6px; background: #0e1013; }
+.submit-button { border-radius: 6px; }
+#status { width: 100%; }
+.submission-state { padding: 34px 22px 38px; }
+.submission-state .button { border-radius: 6px; }
+.site-footer { margin-top: 22px; }
+@media (max-width: 800px) {
+  main { width: min(640px, calc(100% - 32px)); padding-top: 36px; }
+  .content-grid { grid-template-columns: 1fr; gap: 14px; }
+  .hero { margin-bottom: 28px; }
+}
+@media (max-width: 560px) {
+  main { width: calc(100% - 28px); padding-top: 28px; }
+  .hero { grid-template-columns: 1fr; align-items: start; gap: 16px; margin-bottom: 24px; }
+  .hero h1 { font-size: 36px; }
+  .hero-copy > p:last-child { font-size: 14px; }
+  .hero-cta { margin: 0; }
+  .card-header, .roster-header { padding: 17px 16px 8px; }
+  .criteria-list { padding: 0 16px 14px; }
+  .table-wrap { padding: 0 16px 14px; }
+  .apply-view { margin-top: 14px; }
+  .form-header { padding: 17px 16px 8px; }
+  .apply-view form { padding: 8px 16px 16px; }
+  .form-grid { grid-template-columns: 1fr; gap: 10px; }
+  .field-full { grid-column: auto; }
+  input, select, textarea { min-height: 44px; font-size: 16px; }
+  .site-footer { align-items: flex-start; flex-direction: column; }
+}
 </style>
 </head>
 <body>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="#top" aria-label="Era 133 home">
-      <span class="brand-mark">133</span>
-      <span class="brand-name">ERA 133</span>
-      <span class="status-badge">OPEN</span>
-    </a>
-    <nav class="header-nav" aria-label="Main navigation">
-      <a href="#top">Command</a>
-      <a href="#rankings" onclick="showPanel('top10')">Top 10</a>
-      <a href="#apply" onclick="showPanel('apply')">Apply</a>
-    </nav>
-    <div class="header-actions">
-      <a class="button" href="https://discord.gg/S2898Ba3X" target="_blank" rel="noopener">Discord</a>
-      <button class="button button-primary" type="button" onclick="showPanel('apply')">Apply</button>
-    </div>
-  </div>
-</header>
-
 <main id="top">
   <section class="hero" aria-labelledby="command-title">
     <div class="hero-copy">
-      <p class="eyebrow">Era 133 / Kingdom status</p>
-      <h1 id="command-title">Era 133 — Imperial Command</h1>
-      <p>Current power rankings, recruitment information, and a place to apply.</p>
+      <div class="hero-meta">
+        <p class="eyebrow">Server E133</p>
+        <span class="status-badge">Recruiting open</span>
+      </div>
+      <h1 id="command-title">Era 133 — Now Recruiting</h1>
+      <p>Active, event-ready players. We play across time zones; 19:00 UTC is preferred.</p>
     </div>
-    <div class="telemetry" aria-label="Kingdom summary">
-      <div class="telemetry-card"><span class="mono-label">Top 10 power</span><strong class="telemetry-value">2.26B</strong></div>
-      <div class="telemetry-card"><span class="mono-label">Rank #1</span><strong class="telemetry-value">368.8M</strong></div>
-      <div class="telemetry-card"><span class="mono-label">Recruitment</span><strong class="telemetry-value">Open</strong></div>
-    </div>
+    <a class="button button-primary hero-cta" href="#apply">Apply</a>
   </section>
 
-  <div class="mobile-tabs" role="tablist" aria-label="Era 133 sections">
-    <button class="tab-button" type="button" role="tab" aria-selected="true" data-mobile-tab="recruitment" onclick="showPanel('recruitment')">Who We Want</button>
-    <button class="tab-button" type="button" role="tab" aria-selected="false" data-mobile-tab="top10" onclick="showPanel('top10')">Top 10</button>
-    <button class="tab-button" type="button" role="tab" aria-selected="false" data-mobile-tab="apply" onclick="showPanel('apply')">Application</button>
-  </div>
-
-  <div class="workspace" id="workspace" data-desktop-view="recruitment" data-mobile-view="recruitment">
-    <section class="primary-panel" aria-label="Recruitment and application">
-      <div class="desktop-tabs" role="tablist" aria-label="Command workspace">
-        <button class="tab-button" type="button" role="tab" aria-selected="true" data-desktop-tab="recruitment" onclick="showPanel('recruitment')">Who We Want</button>
-        <button class="tab-button" type="button" role="tab" aria-selected="false" data-desktop-tab="apply" onclick="showPanel('apply')">Application</button>
-      </div>
-
-      <section class="recruitment-view" id="recruitment">
-        <p class="section-label">Recruitment / Open</p>
-        <h2>Build the next strong roster.</h2>
-        <p class="lead">Power matters. Showing up, communicating, and contributing to kingdom goals matter too.</p>
-        <div class="priorities">
-          <article class="priority"><span class="priority-number">01</span><div><strong>Active players</strong><p>Consistent participation and communication.</p></div></article>
-          <article class="priority"><span class="priority-number">02</span><div><strong>Event ready</strong><p>Show up for major events and coordinated play.</p></div></article>
-          <article class="priority"><span class="priority-number">03</span><div><strong>Team minded</strong><p>Help build one roster and a strong kingdom.</p></div></article>
-          <article class="priority"><span class="priority-number">04</span><div><strong>Play across time zones</strong><p>We play all times; 19:00 UTC is preferred.</p></div></article>
-          <article class="priority"><span class="priority-number">05</span><div><strong>Migration admin</strong><p>Contact E133 migration admin <strong><a href="https://discord.com/users/1072546322328080477" target="_blank" rel="noopener">@ᦔꫀꪖꪻꫝ</a></strong></p></div></article>
-        </div>
-        <div class="panel-actions">
-          <button class="button button-primary" type="button" onclick="showPanel('apply')">Apply to Era 133</button>
-          <a class="button" href="https://discord.gg/S2898Ba3X" target="_blank" rel="noopener">Join Discord</a>
-        </div>
-      </section>
-
-      <section class="apply-view" id="apply" aria-labelledby="apply-title">
-        <div class="form-header">
-          <h2 id="apply-title">Commander enlistment</h2>
-          <p>Active, event-ready, team players. Officers contact you through Discord.</p>
-        </div>
-        <form id="applicationForm">
-          <div class="form-grid">
-            <label>In-game name *<input name="playerName" required placeholder="Your in-game name"></label>
-            <label>Discord username *<input name="discord" required placeholder="username"></label>
-            <label>Current server *<input name="currentServer" required placeholder="Example: Era 135"></label>
-            <label>Current power *<input type="number" name="power" required min="0" placeholder="Example: 125000000"></label>
-            <label>Citadel level<input type="number" name="citadel" min="0" placeholder="Example: 36"></label>
-            <label>Merits<input type="number" name="merits" min="0" placeholder="Example: 2300000"></label>
-            <label>Main troop type<select name="mainTroop"><option value="">Select</option><option>Infantry</option><option>Pike</option><option>Archer</option><option>Cavalry</option><option>Sword</option><option>Mixed</option></select></label>
-            <label>Highest troop tier<select name="troopTier"><option value="">Select</option><option>T6</option><option>T7</option><option>T8</option><option>T9</option></select></label>
-            <label>VIP level<input type="number" name="vip" min="0" placeholder="Example: 17"></label>
-            <label>Migration availability<select name="migration"><option value="">Select</option><option>Ready to migrate</option><option>Preparing</option><option>Need information</option></select></label>
-            <label class="field-full">Previous server / history<input name="previousServer" placeholder="Previous kingdoms or migration history"></label>
-            <label class="field-full">Event experience<textarea name="events" placeholder="Tell us about your kingdom event experience..."></textarea></label>
-            <label class="field-full">Tell us about yourself<textarea name="aboutPlayer" placeholder="Why do you want to join Era 133?"></textarea></label>
-          </div>
-          <p class="form-note">By submitting, you confirm the information is accurate. Recruitment officers may contact you through Discord.</p>
-          <button class="button button-primary submit-button" id="submitButton" type="submit">Submit application</button>
-          <div id="status" role="status" aria-live="polite"></div>
-        </form>
-        <section class="submission-state" id="successState" aria-labelledby="successTitle" tabindex="-1" hidden>
-          <div class="submission-mark" aria-hidden="true">✓</div>
-          <p class="section-label">TRANSMISSION RECEIVED</p>
-          <h3 id="successTitle">Application received</h3>
-          <p role="status" aria-live="polite">Your Era 133 application has been submitted. Our recruitment team will review it and contact you through Discord.</p>
-          <button class="button button-primary" type="button" onclick="showPanel('recruitment')">Back to recruitment</button>
-        </section>
-      </section>
+  <div class="content-grid">
+    <section class="recruitment-panel" id="recruitment" aria-labelledby="recruitment-title">
+      <div class="card-header"><h2 class="card-heading" id="recruitment-title">What we look for</h2></div>
+      <ul class="criteria-list">
+        <li class="criteria"><span class="criteria-bullet" aria-hidden="true">•</span><div><strong>Active players</strong><p>Consistent participation and communication.</p></div></li>
+        <li class="criteria"><span class="criteria-bullet" aria-hidden="true">•</span><div><strong>Event ready</strong><p>Show up for major events and coordinated play.</p></div></li>
+        <li class="criteria"><span class="criteria-bullet" aria-hidden="true">•</span><div><strong>Team minded</strong><p>Help build one roster and a strong kingdom.</p></div></li>
+        <li class="criteria"><span class="criteria-bullet" aria-hidden="true">•</span><div><strong>Play across time zones</strong><p>We play all times; 19:00 UTC is preferred.</p></div></li>
+        <li class="criteria"><span class="criteria-bullet" aria-hidden="true">•</span><div><strong>Migration admin</strong><p>Contact E133 migration admin <a class="admin-link" href="https://discord.com/users/1072546322328080477" target="_blank" rel="noopener">@ᦔꫀꪖꪻꫝ</a></p></div></li>
+      </ul>
     </section>
 
-    <aside class="roster-panel" id="rankings" aria-labelledby="rankings-title">
+    <section class="roster-panel" id="rankings" aria-labelledby="rankings-title">
       <div class="roster-header">
-        <div><h2 id="rankings-title">Era 133 Top 10</h2><p>Current player power rankings</p></div>
+        <div><h2 id="rankings-title">Top 10</h2><p>Current player power rankings</p></div>
         <span class="total-power">2.26B TOTAL</span>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col" style="text-align:right">Power</th></tr></thead>
+          <thead class="sr-only"><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Power</th></tr></thead>
           <tbody>
-            <tr><td class="rank">01</td><td class="player">モRムC³⁸⁰</td><td class="power">368,777,399</td></tr>
-            <tr><td class="rank">02</td><td class="player">RҽԃD€ʋιʅ</td><td class="power">266,310,650</td></tr>
-            <tr><td class="rank">03</td><td class="player">Sassifrass</td><td class="power">259,496,005</td></tr>
-            <tr><td class="rank">04</td><td class="player">★ⓂⒶⓁ⑧★々</td><td class="power">230,682,244</td></tr>
-            <tr><td class="rank">05</td><td class="player">DuceX</td><td class="power">228,480,046</td></tr>
-            <tr><td class="rank">06</td><td class="player">Samalops</td><td class="power">203,007,471</td></tr>
-            <tr><td class="rank">07</td><td class="player">Wulfgarr2</td><td class="power">193,087,549</td></tr>
-            <tr><td class="rank">08</td><td class="player">殺戮之主</td><td class="power">190,023,742</td></tr>
-            <tr><td class="rank">09</td><td class="player">ᴀʀᴛᴇᴍɪs</td><td class="power">162,344,070</td></tr>
+            <tr><td class="rank">1</td><td class="player">モRムC³⁸⁰</td><td class="power">368,777,399</td></tr>
+            <tr><td class="rank">2</td><td class="player">RҽԃD€ʋιʅ</td><td class="power">266,310,650</td></tr>
+            <tr><td class="rank">3</td><td class="player">Sassifrass</td><td class="power">259,496,005</td></tr>
+            <tr><td class="rank">4</td><td class="player">★ⓂⒶⓁ⑧★々</td><td class="power">230,682,244</td></tr>
+            <tr><td class="rank">5</td><td class="player">DuceX</td><td class="power">228,480,046</td></tr>
+            <tr><td class="rank">6</td><td class="player">Samalops</td><td class="power">203,007,471</td></tr>
+            <tr><td class="rank">7</td><td class="player">Wulfgarr2</td><td class="power">193,087,549</td></tr>
+            <tr><td class="rank">8</td><td class="player">殺戮之主</td><td class="power">190,023,742</td></tr>
+            <tr><td class="rank">9</td><td class="player">ᴀʀᴛᴇᴍɪs</td><td class="power">162,344,070</td></tr>
             <tr><td class="rank">10</td><td class="player">ᴱᴿᴬメLunlaa</td><td class="power">161,215,529</td></tr>
           </tbody>
         </table>
       </div>
-    </aside>
+    </section>
   </div>
 
+  <section class="apply-view" id="apply" aria-labelledby="apply-title">
+    <div class="form-header">
+      <h2 id="apply-title">Apply to Era 133</h2>
+      <p>Tell us about your activity, experience, and migration plans. Officers will contact you through Discord.</p>
+    </div>
+    <form id="applicationForm">
+      <div class="form-grid">
+        <label>In-game name *<input name="playerName" required placeholder="Your in-game name"></label>
+        <label>Discord username *<input name="discord" required placeholder="username"></label>
+        <label>Current server *<input name="currentServer" required placeholder="Example: Era 135"></label>
+        <label>Current power *<input type="number" name="power" required min="0" placeholder="Example: 125000000"></label>
+        <label>Citadel level<input type="number" name="citadel" min="0" placeholder="Example: 36"></label>
+        <label>Merits<input type="number" name="merits" min="0" placeholder="Example: 2300000"></label>
+        <label>Main troop type<select name="mainTroop"><option value="">Select</option><option>Infantry</option><option>Pike</option><option>Archer</option><option>Cavalry</option><option>Sword</option><option>Mixed</option></select></label>
+        <label>Highest troop tier<select name="troopTier"><option value="">Select</option><option>T6</option><option>T7</option><option>T8</option><option>T9</option></select></label>
+        <label>VIP level<input type="number" name="vip" min="0" placeholder="Example: 17"></label>
+        <label>Migration availability<select name="migration"><option value="">Select</option><option>Ready to migrate</option><option>Preparing</option><option>Need information</option></select></label>
+        <label class="field-full">Previous server / history<input name="previousServer" placeholder="Previous kingdoms or migration history"></label>
+        <label class="field-full">Event experience<textarea name="events" placeholder="Tell us about your kingdom event experience..."></textarea></label>
+        <label class="field-full">Tell us about yourself<textarea name="aboutPlayer" placeholder="Why do you want to join Era 133?"></textarea></label>
+      </div>
+      <p class="form-note">By submitting, you confirm the information is accurate. Recruitment officers may contact you through Discord.</p>
+      <button class="button button-primary submit-button" id="submitButton" type="submit">Submit application</button>
+      <div id="status" role="status" aria-live="polite"></div>
+    </form>
+    <section class="submission-state" id="successState" aria-labelledby="successTitle" tabindex="-1" hidden>
+      <div class="submission-mark" aria-hidden="true">✓</div>
+      <p class="section-label">TRANSMISSION RECEIVED</p>
+      <h3 id="successTitle">Application received</h3>
+      <p role="status" aria-live="polite">Your Era 133 application has been submitted. Our recruitment team will review it and contact you through Discord.</p>
+      <a class="button button-primary" href="#recruitment">Back to recruitment</a>
+    </section>
+  </section>
+
   <footer class="site-footer">
-    <span>ERA 133 · IMPERIAL COMMAND</span>
+    <span>ERA 133 · RECRUITING OPEN</span>
     <a href="https://discord.gg/S2898Ba3X" target="_blank" rel="noopener">Join the Era 133 Discord</a>
   </footer>
 </main>
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbwZIPDm_fHZphkWuovSTkaivnNEwmg8MrzDR6ornKRIdTSbVC1mWTbK0WXDywKkgg6p/exec";
-const workspace = document.getElementById("workspace");
 const form = document.getElementById("applicationForm");
 const submitButton = document.getElementById("submitButton");
 const statusBox = document.getElementById("status");
 const successState = document.getElementById("successState");
-
-function showPanel(name) {
-  if (!["recruitment", "top10", "apply"].includes(name)) return;
-  workspace.dataset.mobileView = name;
-  if (name !== "top10") workspace.dataset.desktopView = name;
-  document.querySelectorAll("[data-mobile-tab]").forEach(tab => {
-    tab.setAttribute("aria-selected", tab.dataset.mobileTab === name ? "true" : "false");
-  });
-  document.querySelectorAll("[data-desktop-tab]").forEach(tab => {
-    const selected = tab.dataset.desktopTab === (name === "top10" ? workspace.dataset.desktopView : name);
-    tab.setAttribute("aria-selected", selected ? "true" : "false");
-  });
-  if (window.matchMedia("(max-width: 900px)").matches) {
-    workspace.scrollIntoView({ behavior: "smooth", block: "start" });
-  } else if (name === "top10") {
-    document.getElementById("rankings").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-}
 
 form.addEventListener("submit", async event => {
   event.preventDefault();
